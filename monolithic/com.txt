@@ -1,0 +1,89 @@
+ 521  cd ..
+  522  git clone git@github.com:qiuskye/IBD-architectures.git
+  523  cd IBD-architectures/
+  524  ls
+  525  mkdir monolithic
+  526  ls
+  527  code .
+  528  python monolithic/monolithic.py
+  529  python3 monolithic/monolithic.py
+  530  clear
+  531  python monolithic/monolithic.py
+  532  git status
+  533  cd monolithic/
+  534  docker build -t monolithic .
+  535  docker images
+  536  docker images | grep mono
+  537  docker ps
+  538  docker run -it monolithic:latest
+  539  docker container ls -a
+  540  docker container rm e969
+  541  docker container ls -a
+  542  docker run -it --name university-m monolithic:latest
+  543  cd ..
+  544  ls
+  545  cd soa/
+  546  ls
+  547  ls -la
+  548  docker ps
+  549  docker network create library-soa
+  550  docker network ls
+  551  docker build -t esb -f Dockerfile.esb
+  552* docker build -t es
+  553  docker build -t esb -f Dockerfile.esb
+  554  docker build -t esb -f Dockerfile.esb .
+  555  docker build -t loans -f Dockerfile.loans .
+  556  docker build -t books -f Dockerfile.books .
+  557  docker build -t notification -f Dockerfile.noti .
+  558  docker images
+  559  docker run -d --name notification --network library-soa -p 5003:5003 notification
+  560  docker run -d --name books --network library-soa -p 5002:5002 books
+  561  docker logs notification
+  562  docker run -d --name books --network library-soa -p 5001:5001 books
+  563*  docker container rm -f loans
+  572  docker container rm -f books
+  573  docker container rm -f notification
+  docker container rm -f esb
+  564  docker run -d --name books --network library-soa -p 5001:5001 books
+  565  docker run -d --name loans --network library-soa -p 5002:5002 loans
+  566  docker container ls
+  567  docker network ls
+  568  docker run -d --name esb --network library-soa -p 5000:5000 esb
+  569  docker container ls
+  570  docker logs -f esb
+  571  docker container rm -f loans
+  572  docker container rm -f books
+  573  docker container rm -f notification
+  574  docker container rm -f esb
+  575  docker container ls
+  576  docker run -d --name books --network library-soa -p 5001:5001 books
+  577  docker run -d --name loans --network library-soa -p 5002:5002 loans
+  578  docker run -d --name notification --network library-soa -p 5003:5003 notification
+  579  docker run -d --name esb --network library-soa -p 5000:5000 esb
+  580  docker image ls
+  581  docker container ls
+  582  history
+  583  docker container rm -f loans
+  584  docker container rm -f books
+  585  docker container rm -f notification
+  586  docker container rm -f esb
+  587  docker build -t esb -f Dockerfile.esb .
+  588  docker build -t loans -f Dockerfile.loans .
+  589  docker build -t loans -f Dockerfile.loans .
+  590  docker build -t books -f Dockerfile.books .
+  591  docker build -t notification -f Dockerfile.noti .
+  592  history
+  593  docker run -d --name books --network library-soa -p 5001:5001 books
+  594  docker run -d --name loans --network library-soa -p 5002:5002 loans
+  595  docker run -d --name notification --network library-soa -p 5003:5003 notification
+  596  docker run -d --name esb --network library-soa -p 5000:5000 esb
+  597  docker logs -f esb
+  598  docker logs -f books
+  599  docker logs -f loans
+  600  docker logs -f notification
+  601  curl -X GET http://localhost:5000/services/books
+  602  docker container ls
+  603  docker image ls
+  604  docker run -d --name books --network library-soa -p 5001:5001 books
+  605  docker images
+  606  history
